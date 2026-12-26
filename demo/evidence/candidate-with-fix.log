@@ -1,0 +1,31 @@
+Separate local Docker control | offline | selected output
+Base 259b2c0c66657f0e227fb32776026226eeb3b9c7
+PR head cbfeb598d3046f81bce15ff2a872a0338b7cf611
+Proposed merge bf6c5df06b022331c1e6bac69d5a71e49667cd87
+Consumer commitkin/demo-openai-agents-python at 84ff3cbc13b23320baa28dff330fd0f34d5ea984
+Python 3.12.16 on linux/amd64 | Pydantic 2.12.3 | pytest 8.4.1
+Hashed requirements.txt | openai 2.44.0 replaced with the source wheel
+python -m pytest tests/test_usage.py::test_usage_request_usage_entries_default_empty
+Only src/agents/usage.py from openai/openai-agents-python 8724b1b9baf8495f35efc4c2a767a5d1ca6f84cc applied.
+Frozen patch SHA-256 35c7e30ada5898f7cf09549edb155c8a64f1638933f82f40a88f159b3662120e
+The unchanged test used the same candidate wheel as the production check.
+The rebuilt Docker image may differ from CI. Setup chatter omitted.
+
+      Successfully uninstalled openai-2.44.0
+Successfully installed openai-2.45.0
+Candidate with downstream fix
+COMMITKIN_PACKAGE {"installed": "5df105f5f8c9b711fcb9d06d2d3888cebc82506db216484c14a4e53cdf651777", "artifact": "5df105f5f8c9b711fcb9d06d2d3888cebc82506db216484c14a4e53cdf651777", "dependencies": "f5060197007e4aa5dbbafdbe8ea9f9d8c833cd2c1371cd1b228a09377811ac76"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.6.0
+rootdir: /work/commitkin-demo-openai-agents-python-84ff3cb
+configfile: pyproject.toml
+plugins: asyncio-1.1.0, anyio-4.10.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collected 1 item
+
+tests/test_usage.py .                                                    [100%]
+
+============================== 1 passed in 0.07s ===============================
+COMMITKIN_RESULTS {"passed": 1, "failures": []}
+exit=0
